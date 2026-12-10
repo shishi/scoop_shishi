@@ -1,11 +1,11 @@
 {
-    "version": "2026.10.30",
+    "version": "2026.12.09",
     "description": "Win11Debloat — Windows 10/11 のプリインストールアプリ削除・テレメトリ無効化などをまとめて行う PowerShell スクリプト",
     "homepage": "https://github.com/Raphire/Win11Debloat",
     "license": "MIT",
-    "url": "https://github.com/Raphire/Win11Debloat/archive/refs/tags/2026.10.30.zip",
-    "hash": "b8818711d8464a311cf5b3cfc43ac534a8833670b179de09a22e0e50eb8ded65",
-    "extract_dir": "Win11Debloat-2026.10.30",
+    "url": "https://github.com/Raphire/Win11Debloat/archive/refs/tags/2026.12.09.zip",
+    "hash": "7902fbf9bfe1992c10fb3103bfee18dc7911b31f73ee1d0a88d514ab2b6712b9",
+    "extract_dir": "Win11Debloat-2026.12.09",
     "pre_install": [
         "# scoop が .ps1 に張るシムは pwsh があればそちらを優先する(生成物を実測)。",
         "# ところが Win11Debloat.ps1 は PSEdition が Core だと「Windows PowerShell 5.1 で",
