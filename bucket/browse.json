@@ -15,11 +15,14 @@
     },
     "extract_dir": "package\\bin",
     "bin": "browse.exe",
-    "post_install": "& \"$dir\\browse.exe\" install --agent opencode claude codex --no-modify-path --no-wait",
+    "post_install": [
+        "$cfgPath = Join-Path $env:USERPROFILE '.config\\opencode\\opencode.json'",
+        "if (Test-Path $cfgPath) { $cfg = Get-Content -LiteralPath $cfgPath -Raw | ConvertFrom-Json; if ($null -eq $cfg.mcp) { $cfg | Add-Member -NotePropertyName 'mcp' -NotePropertyValue ([pscustomobject]@{}) -Force }; if ($null -eq $cfg.mcp.servers) { $cfg.mcp | Add-Member -NotePropertyName 'servers' -NotePropertyValue ([pscustomobject]@{}) -Force }; $exePath = Join-Path $env:USERPROFILE 'scoop\\apps\\browse\\current\\browse.exe'; $entry = [pscustomobject]@{ type = 'local'; command = @($exePath, 'mcp'); cwd = $env:USERPROFILE; pool = $true; environment = [pscustomobject]@{ OPENCODE_BROWSER_RUNTIME = 'auto-update' } }; $cfg.mcp.servers | Add-Member -NotePropertyName 'browse' -NotePropertyValue $entry -Force; [System.IO.File]::WriteAllText($cfgPath, ($cfg | ConvertTo-Json -Depth 10), (New-Object System.Text.UTF8Encoding $false)) }"
+    ],
     "notes": [
-        "セットアップは post_install が行う: `browse install --agent opencode claude codex --no-modify-path --no-wait` を実行し、エージェント設定への組み込みと中継プロセスの起動を行う。ブラウザー側で拡張機能の承認を求められた場合は画面の指示に従うこと。",
+        "セットアップは post_install が行う: OpenCode の設定 (~/.config/opencode/opencode.json) に browse の MCP 登録だけを書く。ブラウザーを開くことや ~/.local/bin へのコピーはしない。拡張機能の接続はブラウザー側の初回操作が要る場合がある。",
         "64bit 項目は AVX2 必須の x64 ビルド。AVX2 の無い x64 マシンでは arm64 項目と同じ baseline ビルドを使うこと。公式インストーラーも同じ振り分けをする。",
-        "版の更新は scoop update に任せる。更新時も post_install が browse install を再実行する(登録の確認のみで、--no-wait のため入力待ちはない)。"
+        "更新は scoop update に任せる。更新時も post_install が OpenCode 登録を同じ内容で書き直す。"
     ],
     "checkver": {
         "url": "https://anoma.ly/release/browse/cli/stable.json",
