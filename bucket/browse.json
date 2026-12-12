@@ -15,10 +15,11 @@
     },
     "extract_dir": "package\\bin",
     "bin": "browse.exe",
+    "post_install": "& \"$dir\\browse.exe\" install --agent opencode claude codex --no-modify-path --no-wait",
     "notes": [
-        "初回は `browse install` を一度だけ実行すること。バイナリの配置と shim は scoop が行うが、エージェント設定への組み込みとブラウザーとのペアリングは browse install が行う(公式インストーラー https://opencode.ai/browse/install.ps1 の処理)。",
+        "セットアップは post_install が行う: `browse install --agent opencode claude codex --no-modify-path --no-wait` を実行し、エージェント設定への組み込みと中継プロセスの起動を行う。ブラウザー側で拡張機能の承認を求められた場合は画面の指示に従うこと。",
         "64bit 項目は AVX2 必須の x64 ビルド。AVX2 の無い x64 マシンでは arm64 項目と同じ baseline ビルドを使うこと。公式インストーラーも同じ振り分けをする。",
-        "版の更新は scoop update に任せる。browse.exe の差し替えは scoop が行い、shim は current を指すので、通常は browse install の再実行は不要。"
+        "版の更新は scoop update に任せる。更新時も post_install が browse install を再実行する(登録の確認のみで、--no-wait のため入力待ちはない)。"
     ],
     "checkver": {
         "url": "https://anoma.ly/release/browse/cli/stable.json",
