@@ -1,12 +1,12 @@
 {
-    "version": "1.55.3",
+    "version": "1.55.4",
     "description": "XColumn — TweetDeck(旧)風のマルチカラム型 X クライアント。X の API を使わず WebView2 でタイムラインを表示する",
     "homepage": "https://github.com/mashersan/XColumn",
     "license": "MIT",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/mashersan/XColumn/releases/download/v1.55.3/XColumn_v1.55.3.zip",
-            "hash": "24bd7c59060975808fd321c6ee5970be17f52262f2afadf4e84392eac758b109"
+            "url": "https://github.com/mashersan/XColumn/releases/download/v1.55.4/XColumn_v1.55.4.zip",
+            "hash": "f614660728b81474f31ff961da7ef6cfbb84ff9c84da035361e04796ee93cbc3"
         }
     },
     "suggest": {
