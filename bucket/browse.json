@@ -1,16 +1,16 @@
 {
-    "version": "0.5.2",
+    "version": "0.5.3",
     "description": "browse — OpenCode のブラウザー中継 CLI。ブラウザーとのペアリングとエージェント連携を行う常駐プロセス",
     "homepage": "https://opencode.ai",
     "license": "MIT",
     "architecture": {
         "64bit": {
-            "url": "https://registry.npmjs.org/@opencode/browse-windows-x64/-/browse-windows-x64-0.5.2.tgz",
-            "hash": "ebe8045d88ff6b9486e18bdbe500388adb8d0e3bfec7136105a51b808b16ff41"
+            "url": "https://registry.npmjs.org/@opencode/browse-windows-x64/-/browse-windows-x64-0.5.3.tgz",
+            "hash": "7501c2398a77738f95f17b7e95d63bbaf015705e27670ae5091e5c0fa806aa33"
         },
         "arm64": {
-            "url": "https://registry.npmjs.org/@opencode/browse-windows-x64-baseline/-/browse-windows-x64-baseline-0.5.2.tgz",
-            "hash": "3e20bbeca95a6d2b5c94d09ae52f09d77696acc850dcae755763722ab5037e81"
+            "url": "https://registry.npmjs.org/@opencode/browse-windows-x64-baseline/-/browse-windows-x64-baseline-0.5.3.tgz",
+            "hash": "8bf8a9238ff709463d9337b893bce56e581f7b4b1d409f5fc69bb0b9674c39cb"
         }
     },
     "extract_dir": "package\\bin",
